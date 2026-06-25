@@ -6,10 +6,10 @@
 
   <groupId>com.matthewmicklewright.loadtest</groupId>
   <artifactId>loadtest-runner</artifactId>
-  <version>${APP_VERSION}</version>
+  <version>1.0.0</version>
   <packaging>war</packaging>
 
-  <name>${APP_NAME}</name>
+  <name>loadtest-runner</name>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
@@ -47,7 +47,7 @@
     </dependencies>
 
   <build>
-    <finalName>${APP_NAME}</finalName>
+    <finalName>loadtest-runner</finalName>
     <plugins>
         <plugin>
             <groupId>org.codehaus.mojo</groupId>
