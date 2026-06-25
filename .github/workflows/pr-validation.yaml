@@ -1,0 +1,57 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-
+
+      - name: Build and test
+        run: mvn verify
+
+      - name: Build and start containers
+        run: docker compose up -d --build
+
+      - name: Wait for application to become healthy
+        run: |
+          CONTAINER_ID=$(docker compose ps -q)
+    
+          timeout 120 bash -c '
+            until [ "$(docker inspect -f "{{.State.Health.Status}}" '"$CONTAINER_ID"')" = "healthy" ]; do
+              echo "Waiting for container healthcheck..."
+              sleep 5
+            done
+          '
+
+      - name: Smoke test
+        run: |
+          curl -f http://localhost:8080/healthcheck
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

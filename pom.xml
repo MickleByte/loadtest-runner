@@ -6,7 +6,7 @@
 
   <groupId>com.matthewmicklewright.loadtest</groupId>
   <artifactId>loadtest-runner</artifactId>
-  <version>${APP_VERSION}</version>
+  <version>1.0.0</version>
   <packaging>war</packaging>
 
   <name>${APP_NAME}</name>
