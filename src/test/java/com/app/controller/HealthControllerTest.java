@@ -17,7 +17,7 @@ class HealthControllerTest {
 
     @Test
     void testHealth() {
-//        ResponseEntity<?> response = healthController.health();
-//        assertEquals(HttpStatus.OK, response.getStatusCode());
+        ResponseEntity<?> response = healthController.health();
+        assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 }
