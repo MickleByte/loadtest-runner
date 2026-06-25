@@ -17,6 +17,6 @@ public class HealthController {
      */
     @GetMapping("/healthcheck")
     public ResponseEntity<?> health() {
-        return new ResponseEntity<>(HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
