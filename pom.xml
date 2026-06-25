@@ -9,7 +9,7 @@
   <version>1.0.0</version>
   <packaging>war</packaging>
 
-  <name>loadtest-runner</name>
+  <name>${APP_NAME}</name>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
@@ -47,7 +47,7 @@
     </dependencies>
 
   <build>
-    <finalName>loadtest-runner</finalName>
+    <finalName>${APP_NAME}</finalName>
     <plugins>
         <plugin>
             <groupId>org.codehaus.mojo</groupId>
